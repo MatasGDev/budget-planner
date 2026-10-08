@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – Pocket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <div class="bar">
+        <a th:href="@{/}" class="logo">Pocket</a>
+        <nav aria-label="Main">
+          <a th:href="@{/}" aria-current="page">Planner</a>
+          <a th:href="@{/dashboard}">Dashboard</a>
+        </nav>
+        <div class="actions">
+          <select id="lang" aria-label="Language"><option value="en">EN</option><option value="lt" disabled>LT (soon)</option></select>
+          <span id="greeting" class="muted" hidden></span>
+          <button id="login-btn" class="btn ghost">Log in</button>
+          <button id="signup-btn" class="btn">Sign up</button>
+          <button id="logout-btn" class="btn ghost" hidden>Log out</button>
+        </div>
+      </div>
+    </header>
+    <section id="gate" class="intro" hidden>
+      <h1>Your dashboard</h1>
+      <p>Log in to see your saved plan and track your savings goals.</p>
+      <p><button class="btn" id="gate-login">Log in</button> <button class="btn ghost" id="gate-signup">Sign up</button></p>
+    </section>
+
+    <div id="app" hidden>
+      <section class="intro"><h1>Your dashboard</h1></section>
+
+      <section class="panel" id="plan"></section>
+
+      <section class="goals-head">
+        <h2>Savings goals</h2>
+        <p id="goals-summary" class="muted"></p>
+      </section>
+
+      <form id="goal-form" class="panel goal-form" autocomplete="off">
+        <label class="field">Goal<input id="g-name" required maxlength="40" placeholder="Laptop, trip, emergency fund"></label>
+        <label class="field">Target (€)<input id="g-target" type="number" min="1" step="10" required></label>
+        <label class="field">Saved so far (€)<input id="g-saved" type="number" min="0" step="10" value="0"></label>
+        <label class="field">Set aside per month (€)<input id="g-monthly" type="number" min="0" step="5" placeholder="Or set a date"></label>
+        <label class="field">Finish by (optional)<input id="g-deadline" type="month"></label>
+        <div class="form-actions">
+          <button class="btn" id="g-submit" type="submit">Add goal</button>
+          <button class="btn ghost" id="g-cancel" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div id="goals" class="goal-list"></div>
+    </div>
+  </main>
+  <script src="common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

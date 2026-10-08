@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of service – Pocket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <div class="bar">
+        <a th:href="@{/}" class="logo">Pocket</a>
+        <nav aria-label="Main">
+          <a th:href="@{/}" aria-current="page">Planner</a>
+          <a th:href="@{/dashboard}">Dashboard</a>
+        </nav>
+        <div class="actions">
+          <select id="lang" aria-label="Language"><option value="en">EN</option><option value="lt" disabled>LT (soon)</option></select>
+          <span id="greeting" class="muted" hidden></span>
+          <button id="login-btn" class="btn ghost">Log in</button>
+          <button id="signup-btn" class="btn">Sign up</button>
+          <button id="logout-btn" class="btn ghost" hidden>Log out</button>
+        </div>
+      </div>
+    </header>
+    <h1>Terms of service</h1>
+    <p class="muted">Placeholder text for a demo project. Replace it before using this for real.</p>
+    <h2>1. What Pocket is</h2>
+    <p>Pocket is a budgeting tool that suggests how to split your monthly income. The numbers are estimates, not financial advice.</p>
+    <h2>2. Your data</h2>
+    <p>In this demo, your account and budget data are stored in your own browser and are not sent to a server. Clearing your browser data removes them.</p>
+    <h2>3. Your account</h2>
+    <p>You are responsible for keeping your login details safe and for the information you enter.</p>
+    <h2>4. Changes</h2>
+    <p>These terms may change as the project grows. Check this page for updates.</p>
+  </main>
+  <script src="common.js"></script>
+</body>
+</html>

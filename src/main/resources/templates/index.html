@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket – Student budget planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <div class="bar">
+        <a th:href="@{/}" class="logo">Pocket</a>
+        <nav aria-label="Main">
+          <a th:href="@{/}" aria-current="page">Planner</a>
+          <a th:href="@{/dashboard}">Dashboard</a>
+        </nav>
+        <div class="actions">
+          <select id="lang" aria-label="Language"><option value="en">EN</option><option value="lt" disabled>LT (soon)</option></select>
+          <span id="greeting" class="muted" hidden></span>
+          <button id="login-btn" class="btn ghost">Log in</button>
+          <button id="signup-btn" class="btn">Sign up</button>
+          <button id="logout-btn" class="btn ghost" hidden>Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1>Know what you can spend before the month starts.</h1>
+      <p>Enter your income and fixed costs. Choose a savings goal or use the 50/30/20 rule.</p>
+    </section>
+
+    <section class="planner">
+      <form id="inputs" class="panel" autocomplete="off">
+        <label class="field">Monthly income (€)<input type="number" id="income" min="0" step="10" value="900"></label>
+        <label class="field">Rent (€)<input type="number" id="rent" min="0" step="10" value="350"></label>
+        <label class="field">Bills and subscriptions (€)<input type="number" id="bills" min="0" step="5" value="60"></label>
+
+        <fieldset class="methods">
+          <legend>Method</legend>
+          <label class="method"><input type="radio" name="mode" value="goal" checked>
+            <span><b>Savings goal</b><small>You pick how much to save. The rest is split for you.</small></span></label>
+          <label class="method"><input type="radio" name="mode" value="rule">
+            <span><b>50/30/20 rule</b><small>50% needs, 30% wants, 20% savings.</small></span></label>
+        </fieldset>
+
+        <label class="field" id="goal-wrap">Savings goal: <strong id="goal-out">15%</strong> of income
+          <input type="range" id="goal" min="0" max="60" step="1" value="15">
+        </label>
+      </form>
+
+      <div class="panel" aria-live="polite">
+        <div id="bar" class="bar-chart" role="img" aria-label="Budget split">
+          <div class="budget-bar">
+            <div id="bar-rent" class="bar-segment rent" style="width: 0%;"></div>
+            <div id="bar-bills" class="bar-segment bills" style="width: 0%;"></div>
+            <div id="bar-leftover" class="bar-segment leftover" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <p id="rent-msg" class="msg">Rent</p>
+        <p id="bills-msg" class="msg">Bills</p>
+        <p id="investments-msg" class="msg">Investments / Savings </p>
+        <p id="weekly" class="muted">SSSS</p>
+        <div class="save-row">
+          <button id="save-plan" class="btn" type="button">Save plan</button>
+          <span id="save-msg" class="muted"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <p>Fixed costs come first. With your own goal, what is left after savings is split between groceries, transport, fun and other. With 50/30/20, half of income goes to needs, 30% to wants and 20% to savings.</p>
+      <p class="muted">Save a plan to track it, and your savings goals, on the dashboard.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a th:href="@{/terms}">Terms of service</a><span>Pocket, a demo project</span></footer>
+  <script th:src="@{/app.js}"></script>
+</body>
+</html>
