@@ -17,4 +17,8 @@ public class HomeController {
     public String terms() {
         return "terms";
     }
+    @RequestMapping("/signup-page")
+    public String signupTest() {
+        return "signup";
+    }
 }

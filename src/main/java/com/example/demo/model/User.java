@@ -1,25 +1,26 @@
 package com.example.demo.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "app_user")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    private String userName;
+    private String username;
     private String email;
     private String password;
 
     protected User() {
     }
-    public User(String userName, String email, String password) {
+    public User(String username, String email, String password) {
 
-        this.userName = userName;
+        this.username = username;
         this.email = email;
         this.password = password;
+    }
+    public String getPassword() {
+        return password;
     }
 }
